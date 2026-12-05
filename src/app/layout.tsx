@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const geistMono = Geist_Mono({
@@ -7,19 +7,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/* Body copy and headings (same family as the employer and talent portals) */
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Institution portal | Bluespark Talents",
-    template: "%s | Bluespark Talents",
+    default: "Admin console | Bluespark Talents",
+    template: "%s | Bluespark Admin",
   },
-  description:
-    "Track students, career assessments, reports and guidance resources for your institution.",
+  description: "Manage users, employers, approvals, roles and platform settings across Bluespark Talents.",
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistMono.variable} ${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

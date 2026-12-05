@@ -11,8 +11,28 @@ import {
   Users,
   UsersRound,
 } from "lucide-react";
+import { redirect } from "next/navigation";
 import { cn } from "cn";
-import { LoginForm } from "./login-form";
+import { getSession } from "@/lib/api/admin";
+import { apiMode } from "@/lib/api/client";
+import { first } from "@/lib/query";
+import { LoginForm, type DemoAccount } from "./login-form";
+
+/** Seeded demo accounts, one per access level (development mock only). */
+async function demoAccounts(): Promise<{ accounts: DemoAccount[]; password: string } | undefined> {
+  if (apiMode() !== "demo") return undefined;
+  const { demoPassword } = await import("@/lib/demo/seed");
+  return {
+    password: demoPassword,
+    accounts: [
+      { role: "Super Admin", email: "aarav.mehta@bluespark.example", note: "Everything, including roles and security" },
+      { role: "Admin", email: "kabir.shah@bluespark.example", note: "Operations without roles or settings" },
+      { role: "Support Agent", email: "sana.khan@bluespark.example", note: "Users and employers, read-mostly" },
+      { role: "Finance Analyst", email: "ishaan.verma@bluespark.example", note: "Reports only" },
+      { role: "Interviewer", email: "priya.nair@bluespark.example", note: "No console access (shows the denied state)" },
+    ],
+  };
+}
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -53,7 +73,12 @@ const panelShape: CSSProperties = {
   maskRepeat: "no-repeat",
 };
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  const [params, session, demo] = await Promise.all([searchParams, getSession(), demoAccounts()]);
+  // Already signed in with console access: skip the form.
+  if (session.ok) redirect("/dashboard");
+  const next = first(params.next) ?? null;
+
   return (
     <main
       className={cn(
@@ -101,7 +126,7 @@ export default function LoginPage() {
             </div>
 
             <div className="mt-7 rounded-3xl border border-white bg-white/85 p-6 shadow-[0_30px_70px_-35px_rgb(30_64_175/0.45)] ring-1 ring-brand-100/70 backdrop-blur-xl delay-150 fill-mode-both duration-700 fade-in slide-in-from-bottom-4 motion-safe:animate-in sm:p-7">
-              <LoginForm />
+              <LoginForm next={next} demo={demo} />
             </div>
 
             <p className="mt-5 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground delay-300 fill-mode-both duration-700 fade-in motion-safe:animate-in">

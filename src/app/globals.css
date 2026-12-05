@@ -22,9 +22,23 @@
   --color-brand-800: var(--brand-800);
   --color-brand-900: var(--brand-900);
   --color-brand-950: var(--brand-950);
-  --font-sans: "Proxima Nova", proxima-nova, "Proxima Nova Fallback", Arial, sans-serif;
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
+  --color-ink-950: var(--ink-950);
+  --color-spark-300: var(--spark-300);
+  --color-spark-400: var(--spark-400);
+  --color-spark-500: var(--spark-500);
+  --color-spark-600: var(--spark-600);
+  --color-canvas: var(--canvas);
+  --color-viz-funnel-1: var(--viz-funnel-1);
+  --color-viz-funnel-2: var(--viz-funnel-2);
+  --color-viz-funnel-3: var(--viz-funnel-3);
+  --color-viz-funnel-4: var(--viz-funnel-4);
+  --color-viz-funnel-5: var(--viz-funnel-5);
+  --font-sans: var(--font-jakarta), "Proxima Nova", proxima-nova, Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: "Proxima Nova", proxima-nova, "Proxima Nova Fallback", Arial, sans-serif;
+  --font-heading: var(--font-jakarta), "Proxima Nova", proxima-nova, Arial, sans-serif;
   --color-viz-series-1: var(--viz-series-1);
   --color-viz-series-2: var(--viz-series-2);
   --color-viz-stage-1: var(--viz-stage-1);
@@ -56,10 +70,11 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Display serif and ambient motion for the sign-in page; its fonts load in app/login/page.tsx. */
+  /* Display serif for the sign-in page; its font loads in app/login/page.tsx. */
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+
+  /* Slow drifting glow on the auth pages' brand panel. */
   --animate-drift: drift 18s ease-in-out infinite alternate;
-  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes drift {
     from {
@@ -69,6 +84,9 @@
       transform: translate3d(8%, -6%, 0) scale(1.15);
     }
   }
+
+  /* Gentle bob for floating chips on brand panels. */
+  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes float {
     0%,
@@ -94,6 +112,19 @@
   --brand-800: #1e40af;
   --brand-900: #1e3a8a;
   --brand-950: #1e293b; /* text ink only (slate), never a background */
+
+  /* Navy ink for headings and the brand gradient (shared with apps/talent) */
+  --ink-700: #26397a;
+  --ink-800: #1a2c5e;
+  --ink-900: #111f47;
+  --ink-950: #0b1533;
+  /* Cyan "spark" accent: highlights and glows, never body text on white */
+  --spark-300: #67e8f9;
+  --spark-400: #22d3ee;
+  --spark-500: #06b6d4;
+  --spark-600: #0891b2;
+  /* Light page canvas behind white cards */
+  --canvas: #f5f7fc;
 
   --background: #ffffff;
   --foreground: var(--brand-950);
@@ -125,6 +156,12 @@
   --viz-stage-3: #7cabf3;
   --viz-track: var(--brand-100);
   --viz-grid: #e6edf7;
+  /* Engagement funnel, ordinal blue ramp (validated: monotone L, step gap >= 0.06, light end 2.34:1) */
+  --viz-funnel-1: #74a9f6;
+  --viz-funnel-2: #4f8ff7;
+  --viz-funnel-3: #2563eb;
+  --viz-funnel-4: #1e40af;
+  --viz-funnel-5: #172b6b;
 }
 
 .dark {
